@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USD to RWF Converter</title>
+   
+</head>
+<style>
+    
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 50px; background-color: #f4f4f9; }
+        .converter-card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 300px; }
+        h2 { color: #333; font-size: 1.2rem; margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: #666; }
+        input { width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .result { font-weight: bold; color: #2e7d32; background: #e8f5e9; padding: 10px; border-radius: 4px; text-align: center; }
+</style>
+<body>
+
+<div class="converter-card">
+    <h2>RWF Converter</h2>
+    
+    <label for="usdAmount">Amount in USD</label>
+    <input type="number" id="usdAmount" placeholder="Enter Dollars" oninput="convert()">
+
+    <label for="rwfAmount">Amount in RWF (FRw)</label>
+    <div id="rwfResult" class="result">FRw</div>
+</div>
+
+<script>
+    function convert() {
+        // Example rate: 1 USD = 1,300 RWF (Update this as needed)
+        const exchangeRate = 1461.97;
+        const usd = document.getElementById('usdAmount').value;
+        const resultDiv = document.getElementById('rwfResult');
+
+        if (usd > 0) {
+            const converted = usd * exchangeRate;
+            // Format number with commas for readability
+            resultDiv.innerText = converted.toLocaleString() + " FRw";
+        } else {
+            resultDiv.innerText = "0 FRw";
+        }
+    }
+</script>
+
+</body>
+</html>
